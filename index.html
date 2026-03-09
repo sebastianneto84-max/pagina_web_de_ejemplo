@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alejo Pro Bio | Vinos con Ciencia y Tradición</title>
+    <style>
+        :root {
+            --wine-red: #5e1929;
+            --bio-green: #2d4a22;
+            --light-bg: #f4f1ea;
+            --text-dark: #2c2c2c;
+            --accent-gold: #c5a059;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--wine-red);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cart-btn {
+            background-color: var(--bio-green);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .cart-btn:hover {
+            background-color: #3f6830;
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 5rem 5%;
+            scroll-margin-top: 70px; /* Compensa la altura del header fijo */
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--wine-red);
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 8rem 2rem;
+            background: linear-gradient(rgba(45, 74, 34, 0.85), rgba(94, 25, 41, 0.85)), url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            color: var(--white);
+            scroll-margin-top: 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #e0e0e0;
+        }
+
+        /* Historia */
+        .historia-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: justify;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .historia-container p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .diagram-container {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        /* Misión y Visión */
+        .mision-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .mv-card {
+            background: var(--wine-red);
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .mv-card h3 {
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Servicios */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .servicio-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 4px solid var(--bio-green);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .servicio-card h3 {
+            color: var(--bio-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Catálogo de Productos */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            height: 200px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-style: italic;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: var(--wine-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--bio-green);
+        }
+
+        .add-btn {
+            background-color: var(--wine-red);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-btn:hover {
+            background-color: #7a2236;
+        }
+
+        /* Panel Lateral del Carrito */
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-panel.open {
+            right: 0;
+        }
+
+        .cart-header {
+            background: var(--wine-red);
+            color: var(--white);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            padding: 1.5rem;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+            background: #fafafa;
+        }
+
+        .total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bio-green);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 150;
+        }
+        .overlay.active { display: block; }
+        
+        footer {
+            background-color: #1a1a1a;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive Nav */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Aquí podrías implementar un menú hamburguesa en el futuro */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#inicio" class="logo">Alejo <span>Pro Bio</span></a>
+        <nav>
+            <ul>
+                <li><a href="#historia">Nuestra Historia</a></li>
+                <li><a href="#mision-vision">Misión y Visión</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="cart-btn" onclick="toggleCart()">🛒 (<span id="cart-count">0</span>)</button>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>La Ciencia del Buen Vino</h1>
+        <p>Selección exclusiva de vinos elaborados con procesos de fermentación controlada y un profundo respeto por su origen biológico.</p>
+    </section>
+
+    <section id="historia">
+        <h2 class="section-title">Nuestra Historia</h2>
+        <div class="historia-container">
+            <p><strong>Alejo Pro Bio</strong> nace de la intersección perfecta entre la tradición vitivinícola y la ingeniería biotecnológica. Entendemos que el vino no es solo una bebida, sino un ecosistema vivo donde microorganismos, levaduras y el mosto interactúan en un delicado equilibrio metabólico.</p>
+            
+            <div class="diagram-container">
+                
+            </div>
+
+            <p>Comenzamos nuestro camino aislando y estudiando las cepas de levaduras nativas para comprender cómo la ciencia puede potenciar los aromas y sabores naturales de la uva sin recurrir a aditivos artificiales. Hoy, aplicamos protocolos rigurosos de fermentación para asegurar que cada botella exprese el máximo potencial biológico y organoléptico, entregando un producto puro, funcional y de una calidad inigualable.</p>
+        </div>
+    </section>
+
+    <section id="mision-vision" style="background-color: #e9e5db;">
+        <h2 class="section-title">Propósito y Proyección</h2>
+        <div class="mision-vision-grid">
+            <div class="mv-card">
+                <h3>Misión</h3>
+                <p>Democratizar el acceso a vinos de alta fidelidad biológica. Buscamos fusionar el arte tradicional de la enología con el rigor científico, garantizando procesos de fermentación trazables y entregando a nuestros clientes un producto que respeta tanto el ecosistema de la uva como la salud del consumidor.</p>
+            </div>
+            <div class="mv-card">
+                <h3>Visión</h3>
+                <p>Convertirnos en el referente principal de la enología probiótica y de precisión en Ecuador. Aspiramos a liderar la innovación agroindustrial en el sector vitivinícola, demostrando que la biotecnología es la clave para alcanzar la excelencia en la producción local.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="productos">
+        <h2 class="section-title">Nuestros Productos</h2>
+        <div class="grid" id="products-grid">
+            </div>
+    </section>
+
+    <section id="servicios" style="background-color: #e9e5db;">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <h3>Venta y Distribución</h3>
+                <p>Comercialización directa de nuestra línea de vinos bio-activos para consumidores particulares, restaurantes y eventos especiales.</p>
+            </div>
+            <div class="servicio-card">
+                <h3>Catas Técnicas</h3>
+                <p>Experiencias de degustación guiadas donde explicamos la ciencia detrás del sabor, analizando perfiles microbiológicos y metabólicos del vino.</p>
+            </div>
+            <div class="servicio-card">
+                <h3>Asesoría Biotecnológica</h3>
+                <p>Consultoría especializada en procesos fermentativos, control de calidad y optimización de cultivos para otros emprendimientos agroindustriales.</p>
+            </div>
+            <div class="servicio-card">
+                <h3>Kits DIY Enológicos</h3>
+                <p>Herramientas, levaduras seleccionadas y manuales técnicos para entusiastas que deseen aplicar la biotecnología en la elaboración de sus propias bebidas en casa.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Alejo Pro Bio. Todos los derechos reservados.</p>
+    </footer>
+
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            </div>
+        <div class="cart-footer">
+            <div class="total">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Tinto Reserva Bio-Activo",
+                description: "Fermentación espontánea con levaduras nativas. Notas a frutos rojos oscuros y taninos redondos, maximizando la extracción de polifenoles.",
+                price: 24.50
+            },
+            {
+                id: 2,
+                name: "Blanco Orgánico Filtrado",
+                description: "Proceso de clarificación natural. Acidez crujiente con perfil cítrico, logrando un equilibrio metabólico perfecto en barrica.",
+                price: 18.00
+            },
+            {
+                id: 3,
+                name: "Rosé Fermentación Salvaje",
+                description: "Maceración pelicular corta. Expresión pura del terroir con un perfil microbiológico que garantiza frescura y longevidad.",
+                price: 21.00
+            }
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="card">
+                    <div class="card-img">[Imagen del Vino]</div>
+                    <div class="card-content">
+                        <h3 class="card-title">${product.name}</h3>
+                        <p class="card-desc">${product.description}</p>
+                        <div class="card-footer">
+                            <span class="price">$${product.price.toFixed(2)}</span>
+                            <button class="add-btn" onclick="addToCart(${product.id})">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCartUI();
+            
+            if(!document.getElementById('cart-panel').classList.contains('open')) {
+                toggleCart();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="color: #888; text-align: center;">El carrito está vacío</p>';
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>${item.quantity} x $${item.price.toFixed(2)}</small>
+                        </div>
+                        <div style="text-align: right;">
+                            <div>$${(item.quantity * item.price).toFixed(2)}</div>
+                            <button style="color: red; border: none; background: none; cursor: pointer; font-size: 0.8rem; margin-top: 5px;" onclick="removeFromCart(${item.id})">Eliminar</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-panel').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Tu carrito está vacío.");
+                return;
+            }
+            alert("¡Gracias por tu pedido! Redirigiendo a la pasarela de pago...");
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
